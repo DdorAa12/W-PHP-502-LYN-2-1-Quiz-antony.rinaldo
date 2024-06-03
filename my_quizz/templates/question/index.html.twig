@@ -1,34 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Question{% endblock %}
+{% block title %}Question index{% endblock %}
 
 {% block body %}
     <h1>Question</h1>
 
-    <table class="table">
-        <thead>
-        </thead>
-        <tbody>
-        {% for question in questions %}
-            <tr>
-                <td>{{ question.question }}</td>
-
-                {% for reponse in reponses %}
-
-                    {%if reponses.id_question == question.id %}
-                            <div>
-                                <input type="checkbox" id="{ {reponses.id_question }}" name=reponses" checked />
-                                <label for="rep">{{reponses.reponse}}</label>
-                            </div>
-                    {%endif%}
-       {% endfor %}
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="3">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+   {{ form(form) }}
 
 {% endblock %}

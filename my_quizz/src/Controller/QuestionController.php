@@ -8,9 +8,15 @@ use App\Repository\QuestionRepository;
 use App\Repository\ReponseRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\DataMapper\CheckboxListMapper;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\RadioType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Constraints\Choice;
 
 #[Route('/question')]
 class QuestionController extends AbstractController
@@ -44,13 +50,27 @@ class QuestionController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_question_show', methods: ['GET'])]
-    public function show(QuestionRepository $question, ReponseRepository $rep, $id): Response
+    public function show(QuestionRepository $question, ReponseRepository $rep , $id): Response
     {
-        $question = $question->findBy(['id_categorie' => $id]);
-        // dd($rep->findAll());
+        $ques = $question->findBy(['id_categorie' => $id]);
+        $form = $this->createFormBuilder($ques);
+        foreach($ques as $quest){
+            $choice = [];
+            foreach ($quest->getReponses() as $reponse) {
+                $choice[$reponse->getReponse()] = $reponse->getId();
+            }
+            $form->add("question_".$quest->getId() , ChoiceType::class , [
+                'choices' => $choice, 
+                'expanded' => true,
+                'multiple' => false,
+                'label' => $quest->getQuestion(),
+            ]);
+        }
+        // dd($choice);
+        $form->add('save', SubmitType::class, ['label' => 'Send']);
+        $form = $form->getForm();
         return $this->render('question/index.html.twig', [
-            'questions' => $question,
-            'reponses' => $rep
+            'form' => $form->createView()
         ]);
     }
 
