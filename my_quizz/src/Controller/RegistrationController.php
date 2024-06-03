@@ -26,6 +26,10 @@ class RegistrationController extends AbstractController
     #[Route('/register', name: 'app_register')]
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, Security $security, EntityManagerInterface $entityManager): Response
     {
+        if ($security->getUser()) {
+            return $this->redirectToRoute('home.index');
+        }
+
         $user = new User();
         $form = $this->createForm(RegistrationFormType::class, $user);
         $form->handleRequest($request);
@@ -52,8 +56,8 @@ class RegistrationController extends AbstractController
             );
 
             // do anything else you need here, like send an email
-
-            return $security->login($user, 'form_login', 'main');
+            $this->addFlash('success', 'Un email de confirmation vous a été envoyé');
+            return $security->login($user, 'form_login', 'main'); //Connecte directement l'utilisateur meme s'il n'as pas validé le mail
         }
 
         return $this->render('registration/register.html.twig', [

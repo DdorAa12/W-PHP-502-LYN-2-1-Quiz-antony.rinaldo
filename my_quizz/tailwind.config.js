@@ -1,11 +1,12 @@
 module.exports = {
   content: [
-    'templates/**/*.html.twig',
-    'assets/js/**/*.js',
-    'assets/js/**/*.jsx', // Si vous utilisez des fichiers React JSX
+    './templates/**/*.html.twig', // Inclut tous les fichiers Twig
+    './assets/**/*.js', // Inclut tous les fichiers JS
+    './assets/**/*.css' // Inclut tous les fichiers CSS si nécessaire
   ],
   theme: {
     extend: {},
+
   },
   plugins: [],
 };

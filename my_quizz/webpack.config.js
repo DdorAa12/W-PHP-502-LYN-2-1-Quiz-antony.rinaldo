@@ -1,7 +1,7 @@
 const Encore = require('@symfony/webpack-encore');
+const BrowserSyncPlugin = require('browser-sync-webpack-plugin');
 
 // Manually configure the runtime environment if not already configured yet by the "encore" command.
-// It's useful when you use tools that rely on webpack.config.js file.
 if (!Encore.isRuntimeEnvironmentConfigured()) {
     Encore.configureRuntimeEnvironment(process.env.NODE_ENV || 'dev');
 }
@@ -68,8 +68,26 @@ Encore
 
     // uncomment if you're having problems with a jQuery plugin
     //.autoProvidejQuery()
-
     .enablePostCssLoader()
+
+    // Add BrowserSyncPlugin
+    .addPlugin(new BrowserSyncPlugin(
+        {
+            // browse to http://localhost:3000/ during development
+            host: 'localhost',
+            port: 3000,
+            proxy: 'http://localhost:8000/', // Your local Symfony server address
+            files: [
+                'public/build/**/*.css',
+                'public/build/**/*.js',
+                // Add other file patterns to watch if needed
+            ],
+        },
+        {
+            // prevent BrowserSync from reloading the page and let Webpack Dev Server take care of this
+            reload: true
+        }
+    ))
 ;
 
 module.exports = Encore.getWebpackConfig();

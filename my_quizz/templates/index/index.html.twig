@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Quizz !{% endblock %}
+
+
+{% block body %}
+    <main class="w-full h-full flex flex-col justify-center md:flex-row md:items-center gap-10 md:gap-32 lg:gap-40">
+        <div class="px-3 text-white flex flex-col items-center gap-10">
+            <h1 class="font-bold text-5xl md:text-6xl lg:text-8xl">MY QUIZZ</h1>
+            <span class="leading-snug text-2xl md:text-3xl lg:text-4xl text-center font-medium max-w-80 md:max-w-96 lg:max-w-[30rem] lg:leading-tight">
+                <span class="bg-gradient-to-r from-green-200 to-emerald-600 inline-block text-transparent bg-clip-text font-bold">Testez</span>
+                vos connaissances et <span class="bg-gradient-to-r from-amber-500 to-pink-500  inline-block text-transparent bg-clip-text font-bold">Créez</span>
+                vos propres quizz pour <span class="bg-gradient-to-r from-fuchsia-500 to-cyan-500 inline-block text-transparent bg-clip-text font-bold">Défier</span>
+                vos amis.
+            </span>
+        </div>
+
+        <div class="flex justify-center gap-8 md:flex-col">
+            <a href="{{ path('app_register') }}" class="font-bold rounded p-2 bg-emerald-700/10 text-[#ffffff] h-fit min-w-[120px] text-center lg:hidden">S'inscrire</a>
+            <a href="{{ path('app_login') }}" class="font-bold rounded p-2 bg-purple-500/10  text-[#ffffff]  h-fit min-w-[120px] text-center lg:hidden">Se connecter</a>
+
+            <a href="{{ path('app_register') }}" class="font-bold rounded text-2xl p-4 text-white h-fit text-center hidden lg:block bg-emerald-700/10 ">Inscrivez vous maintenant</a>
+            <a href="{{ path('app_login') }}" class="font-bold rounded text-2xl p-4 text-white h-fit text-center hidden lg:block bg-purple-500/10 ">Se connecter</a>
+
+        </div>
+    </main>
+
+{% endblock %}
