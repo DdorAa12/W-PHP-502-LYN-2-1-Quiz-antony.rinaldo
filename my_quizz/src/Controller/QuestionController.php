@@ -49,26 +49,46 @@ class QuestionController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_question_show', methods: ['GET'])]
-    public function show(QuestionRepository $question, ReponseRepository $rep , $id): Response
+    #[Route('/{id}', name: 'app_question_show', methods: ['GET', 'POST'])]
+    public function show(QuestionRepository $question, ReponseRepository $rep, $id, Request $request): Response
     {
         $ques = $question->findBy(['id_categorie' => $id]);
+
         $form = $this->createFormBuilder($ques);
-        foreach($ques as $quest){
+        foreach ($ques as $quest) {
             $choice = [];
             foreach ($quest->getReponses() as $reponse) {
                 $choice[$reponse->getReponse()] = $reponse->getId();
             }
-            $form->add("question_".$quest->getId() , ChoiceType::class , [
-                'choices' => $choice, 
+            $form->add("question_" . $quest->getId(), ChoiceType::class, [
+                'choices' => $choice,
                 'expanded' => true,
                 'multiple' => false,
                 'label' => $quest->getQuestion(),
             ]);
         }
-        // dd($choice);
         $form->add('save', SubmitType::class, ['label' => 'Send']);
         $form = $form->getForm();
+
+        $score = 0;
+        $form->handleRequest($request);
+        if ($request->isMethod('POST') && $form->isValid()) {
+            foreach ($form->getData() as $key => $value) {
+                if (str_starts_with($key, 'question')) {
+                    $re = $form->getData()[$key];
+                    if ($rep->findById($re)[0]->getReponseExpected()) {
+                        $score++;
+                    }
+                    ;
+                }
+                ;
+            }
+            ;
+            dd($score);
+
+        }
+        ;
+
         return $this->render('question/index.html.twig', [
             'form' => $form->createView()
         ]);
@@ -95,7 +115,7 @@ class QuestionController extends AbstractController
     #[Route('/{id}', name: 'app_question_delete', methods: ['POST'])]
     public function delete(Request $request, Question $question, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$question->getId(), $request->getPayload()->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $question->getId(), $request->getPayload()->get('_token'))) {
             $entityManager->remove($question);
             $entityManager->flush();
         }

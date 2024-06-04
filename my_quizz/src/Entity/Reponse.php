@@ -16,7 +16,7 @@ class Reponse
 
     #[ORM\ManyToOne(inversedBy: 'reponses')]
     #[ORM\JoinColumn(name:"id_question",referencedColumnName:"id" ,nullable: false)]
-    private ?question $id_question = null;
+    private ?Question $id_question = null;
 
     #[ORM\Column(length: 255)]
     private ?string $reponse = null;
