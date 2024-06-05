@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+    <main class="flex justify-center items-center h-full">
+        <form method="post" class="w-[80%] max-w-[40rem] p-6 rounded lg:block bg-purple-500/10">
+            {% if error %}
+                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+
+
+            <h1 class="text-white text-2xl mb-7">Connexion</h1>
+            <div class=" flex flex-col gap-8">
+
+                <div class="">
+                    <input  class="w-full text-lg outline-0 rounded px-2.5 py-2"
+                            type="email"
+                            value="{{ last_username }}"
+                            name="_username"
+                            placeholder="johndoe@email.com"
+                            autocomplete="email"
+                            required
+                            autofocus
+                    >
+                </div>
+
+                <div >
+                    <input  class="w-full text-lg outline-0 rounded px-2.5 py-2"
+                            type="password"
+                            name="_password"
+                            placeholder="•••••••••"
+                            autocomplete="current-password"
+                            required
+                    >
+                </div>
+
+
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                {#
+                Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+                See https://symfony.com/doc/current/security/remember_me.html
+
+                <div class="checkbox mb-3">
+                    <label>
+                        <input type="checkbox" name="_remember_me"> Remember me
+                    </label>
+                </div>
+                #}
+
+                <button class="text-white text-2xl" type="submit">
+                    Se connecter
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+{% endblock %}

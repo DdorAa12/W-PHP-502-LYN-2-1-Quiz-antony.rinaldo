@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ProfileController!{% endblock %}
+
+{% block body %}
+
+<div class="">
+    {{ form_start(form) }}
+    <input  class="w-full text-xl outline-0 rounded p-2.5"
+            type="email"
+            name="{{ field_name(form.email) }}"
+            placeholder="{{ field_value(form.email) }}"
+            class="form-control"
+    >
+
+    <input  class="w-full text-xl outline-0 rounded p-2.5"
+            type="password"
+            name="{{ field_name(form.plainPassword) }}"
+            placeholder="•••••••••"
+            class="form-control"
+    >
+
+    <button type="submit" class="text-white">Modifier</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'layout/layout.html.twig' %}
+{% block title %}Home{% endblock %}
+
+  {% block main %}
+    {% for label, messages in app.flashes %}
+      <div class="bg-orange-800 rounded p-3 absolute bottom-10 right-3 text-xs md:text-lg">
+        {% for message in messages %}
+          <spam class="text-white">{{ message }}</spam>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% endblock %}
