@@ -16,7 +16,7 @@ class ReponseType extends AbstractType
         $builder
             ->add('reponse', TextType::class)
             ->add('reponse_expected', CheckboxType::class, [
-                'label'    => 'Correct?',
+                'label'    => 'Correct ?',
                 'required' => false,
             ]);
     }

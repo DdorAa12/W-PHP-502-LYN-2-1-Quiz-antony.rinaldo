@@ -19,7 +19,7 @@ class QuizController extends AbstractController
     {
         $categorie = new Categorie();
 
-        for ($i = 0; $i < 3; $i++) {
+        for ($i = 0; $i < 10; $i++) {
             $question = new Question();
             $question->setIdCategorie($categorie);
             for ($j = 0; $j < 3; $j++) {

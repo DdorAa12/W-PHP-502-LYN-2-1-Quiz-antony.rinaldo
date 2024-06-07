@@ -1,21 +1,45 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div class="max-w-lg mx-auto my-8 p-6 bg-gray-100 shadow-md rounded-md">
-        <h1 class="text-2xl font-semibold mb-6">Créer un Quiz</h1>
+    <div class="h-screen bg-black text-white overflow-hidden">
+        <div class="h-full overflow-y-auto">
+            <div class="container mx-auto py-12">
+                <h1 class="text-4xl font-bold mb-8 text-center text-blue-400">Créer un Quiz</h1>
 
-        {{ form_start(form) }}
-{#        <div class="mb-4">#}
-{#            <label for="question" class="block text-sm font-medium text-gray-700">Question</label>#}
-{#            {{ form_row(form.question, {'id': 'question', 'class': 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50'}) }}#}
-{#        </div>#}
-{#        <div class="mb-4">#}
-{#            <label for="reponses" class="block text-sm font-medium text-gray-700">Réponses</label>#}
-{#            {{ form_widget(form.reponses, {'id': 'reponses', 'class': 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50'}) }}#}
-{#        </div>#}
-        <div class="flex justify-end">
-            <button type="submit" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:border-indigo-900 focus:ring focus:ring-indigo-200 disabled:opacity-25 transition">Submit</button>
+                <div class="bg-zinc-800 p-8 rounded-lg shadow-lg">
+                    {{ form_start(form) }}
+
+                    <div class="mb-6">
+                        {{ form_row(form.name, {'attr': {'class': 'w-full text-xl mb-2 p-3 bg-zinc-700 border border-zinc-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400'}}) }}
+                    </div>
+
+                    <div id="questions">
+                        {% for question in form.questions %}
+                            <div class="question mb-8 p-6 bg-zinc-800 border border-zinc-600 rounded-lg">
+                                <div class="mb-4">
+                                    {{ form_row(question.question, {'attr': {'class': 'w-full text-xl mb-2 p-3 bg-zinc-700 border border-zinc-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400'}}) }}
+                                </div>
+                                <div class="reponses ml-4">
+                                    {% for reponse in question.reponses %}
+                                        <div class="reponse mb-3 flex items-center">
+                                            {{ form_row(reponse.reponse, {'attr': {'class': 'w-full text-lg mb-2 p-2 bg-zinc-700 border border-zinc-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400'}}) }}
+                                            <label class="inline-flex items-center cursor-pointer mx-7 ">
+                                                {{ form_widget(reponse.reponse_expected, {'attr': {'class': 'sr-only peer text-white'}}) }}
+                                                <div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                                <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300">Correct</span>
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white text-lg font-semibold py-3 rounded-lg mt-4 transition-colors duration-300">Submit</button>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
         </div>
-        {{ form_end(form) }}
     </div>
 {% endblock %}
