@@ -21,6 +21,8 @@ class Categorie
     /**
      * @var Collection<int, Question>
      */
+
+
     #[ORM\OneToMany(targetEntity: Question::class, mappedBy: 'id_categorie')]
     private Collection $questions;
 

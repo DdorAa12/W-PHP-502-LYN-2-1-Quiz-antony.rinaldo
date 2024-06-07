@@ -25,8 +25,12 @@ class Question
     /**
      * @var Collection<int, Reponse>
      */
-    #[ORM\OneToMany(targetEntity: Reponse::class, mappedBy: 'id_question')]
+
+    #[ORM\OneToMany(targetEntity: Reponse::class, mappedBy: 'id_question', cascade: ["persist"])]
     private Collection $reponses;
+
+//    #[ORM\OneToMany(targetEntity: Reponse::class, mappedBy: 'id_question')]
+//    private Collection $reponses;
 
     public function __construct()
     {
