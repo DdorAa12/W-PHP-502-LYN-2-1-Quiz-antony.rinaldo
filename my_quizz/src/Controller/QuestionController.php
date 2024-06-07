@@ -84,7 +84,7 @@ class QuestionController extends AbstractController
                 ;
             }
             ;
-            dd($score);
+            return $this->redirectToRoute('app_historique_new' , ['score' => $score , 'id' => $id]);
 
         }
         ;
