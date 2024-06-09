@@ -53,12 +53,11 @@ class UserController extends AbstractController
             $email = $form->get('email')->getData();
             $emailChanged = false;
 
-            // Vérifie si l'email est vide ou différent de l'actuel
             if (!empty($email) && $email !== $user->getEmail()) {
                 $user->setEmail($email);
                 $emailChanged = true;
 
-                // Envoie un email de confirmation
+
                 $this->emailVerifier->sendEmailConfirmation('app_verify_email', $user,
                     (new TemplatedEmail())
                         ->from(new Address('antony69.rinaldo@outlook.com', 'My Quizz'))
@@ -68,7 +67,6 @@ class UserController extends AbstractController
                 );
             }
 
-            // Modifie le mot de passe si non vide
             if (!empty($password)) {
                 $user->setPassword(
                     $userPasswordHasher->hashPassword(
@@ -78,8 +76,6 @@ class UserController extends AbstractController
                 );
             }
 
-
-            // Met à jour l'utilisateur en base de données
             $entityManager->flush();
 
             $this->addFlash('success', 'Your changes have been saved.');

@@ -24,6 +24,7 @@ class HistoriqueController extends AbstractController
     #[Route('/', name: 'app_historique_index', methods: ['GET'])]
     public function index(HistoriqueRepository $historiqueRepository): Response
     {
+//        dd($historiqueRepository);
         return $this->render('historique/index.html.twig', [
             'historiques' => $historiqueRepository->findAll(),
         ]);
