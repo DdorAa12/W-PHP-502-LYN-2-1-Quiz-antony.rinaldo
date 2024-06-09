@@ -26,9 +26,18 @@ class Categorie
     #[ORM\OneToMany(targetEntity: Question::class, mappedBy: 'id_categorie')]
     private Collection $questions;
 
+    /**
+     * @var Collection<int, Historique>
+     */
+    #[ORM\OneToMany(targetEntity: Historique::class, mappedBy: 'id_categorie')]
+    private Collection $historique;
+
+ 
     public function __construct()
     {
         $this->questions = new ArrayCollection();
+        $this->historiques = new ArrayCollection();
+        $this->historique = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -77,4 +86,36 @@ class Categorie
 
         return $this;
     }
+
+    /**
+     * @return Collection<int, Historique>
+     */
+    public function getHistorique(): Collection
+    {
+        return $this->historique;
+    }
+
+    public function addHistorique(Historique $historique): static
+    {
+        if (!$this->historique->contains($historique)) {
+            $this->historique->add($historique);
+            $historique->setIdCategorie($this);
+        }
+
+        return $this;
+    }
+
+    public function removeHistorique(Historique $historique): static
+    {
+        if ($this->historique->removeElement($historique)) {
+            // set the owning side to null (unless already changed)
+            if ($historique->getIdCategorie() === $this) {
+                $historique->setIdCategorie(null);
+            }
+        }
+
+        return $this;
+    }
+
+
 }
