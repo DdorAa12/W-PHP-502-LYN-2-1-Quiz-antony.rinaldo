@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -48,9 +50,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $lastLoginAt;
 
+    /**
+     * @var Collection<int, Historique>
+     */
+    #[ORM\OneToMany(targetEntity: Historique::class, mappedBy: 'id_user')]
+    private Collection $historique;
+
+    
     public function __construct()
     {
         $this->lastLoginAt = new \DateTimeImmutable(); // Valeur par défaut : date et heure actuelles
+        $this->historiques = new ArrayCollection();
+        $this->historique = new ArrayCollection();
     }
     public function getId(): ?int
     {
@@ -168,10 +179,42 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->lastLoginAt;
     }
 
-    public function setLastLoginAt(\DateTimeInterface $lastLoginAt): static
+    public function setLastLoginAt(\DateTimeInterface $lastLoginAt): self
     {
         $this->lastLoginAt = $lastLoginAt;
 
         return $this;
     }
+
+    /**
+     * @return Collection<int, Historique>
+     */
+    public function getHistorique(): Collection
+    {
+        return $this->historique;
+    }
+
+    public function addHistorique(Historique $historique): static
+    {
+        if (!$this->historique->contains($historique)) {
+            $this->historique->add($historique);
+            $historique->setIdUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeHistorique(Historique $historique): static
+    {
+        if ($this->historique->removeElement($historique)) {
+            // set the owning side to null (unless already changed)
+            if ($historique->getIdUser() === $this) {
+                $historique->setIdUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+  
 }

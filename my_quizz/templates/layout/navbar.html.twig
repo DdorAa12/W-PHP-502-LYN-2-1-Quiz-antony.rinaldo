@@ -2,7 +2,6 @@
 
 {% block body %}
     <div class="grid h-full gap-2.5 p-2.5 lg:grid-cols-[18rem,_1fr] ">
-        <!-- Desktop Sidebar Navigation -->
         <nav class="hidden lg:block bg-zinc-900 rounded-1xl rounded-xl">
             <ul class="flex flex-col p-3 justify-evenly gap-2">
                 <li>
@@ -29,10 +28,16 @@
                         <span class="ml-6 text-white text-base font-bold">Historique</span>
                     </a>
                 </li>
+
+                <li>
+                    <a class="flex items-center w-full px-3 py-3 rounded-xl bg-red-700  hover:bg-red-600  duration-100"  href="{{ path('app_logout') }}">
+                        <img class="w-7 ml-4" src="{{ asset('images/logout.svg') }}" alt="history">
+                        <span class="ml-6 text-white text-base font-bold">Se déconnecter</span>
+                    </a>
+                </li>
             </ul>
         </nav>
 
-        <!-- Main Content Area -->
         <main class="bg-zinc-900 rounded-1xl p-4 overflow-y-auto rounded-xl">
             {% block main %}
                 {# Contenu principal ici #}
@@ -40,7 +45,6 @@
         </main>
     </div>
 
-    <!-- Mobile Navigation -->
     <nav class="bg-zinc-800 fixed bottom-0 w-full lg:hidden">
         <ul class="flex p-3 justify-evenly">
             <li>
@@ -67,6 +71,8 @@
                     <span class="text-sm font-medium">Historique</span>
                 </a>
             </li>
+
+
         </ul>
     </nav>
 {% endblock %}
