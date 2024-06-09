@@ -1,28 +1,70 @@
-{% extends 'base.html.twig' %}
+{% extends 'layout/navbar.html.twig' %}
 
 {% block title %}Hello ProfileController!{% endblock %}
 
-{% block body %}
+{% block main %}
+    <div class=" w-full flex items-center text-white gap-3">
+        <div class="w-20">
+            <img class="w-full rounded-full" src="{{ asset('images/gabimaru.jpg') }}" alt="pp user">
+        </div>
+        <div class=" w-full flex flex-col  text-white gap-y-1">
+            <h1 class="text-white text-4xl font-medium"> Bonjour {{ user.username | capitalize }}</h1>
+            <span>Inscrit depuis le Xx/xx/xx</span>
+            <span>Xx quizz répondu </span>
+        </div>
 
-    <div class="bg-white">
-        {{ form_start(form) }}
-        <input  class="w-full text-xl outline-0 rounded p-2.5"
-                type="email"
-                name="{{ field_name(form.email) }}"
-                placeholder="{{ field_value(form.email) }}"
-                class="form-control"
-        >
+    </div>
+    <div class="flex p-5">
+        {{ form_start(form, {'attr': {'class': 'w-5/6 flex flex-col gap-6 bg-zinc-800 p-5 rounded-lg '}}) }}
 
-        <input  class="w-full text-xl outline-0 rounded p-2.5"
-                type="password"
-                name="{{ field_name(form.plainPassword) }}"
-                placeholder="•••••••••"
-                class="form-control"
-        >
-
+        <label for="{{ user.username}}" class="flex flex-col gap-1">
+            <span class="text-white">Nom</span>
+            <input class="w-fit text-lg outline-0 rounded p-1.5 bg-zinc-700 cursor-not-allowed"
+                    type="text"
+                    name="{{ user.username}}"
+                    id="{{ user.username}}"
+                    placeholder="{{ user.username }}"
+                    readonly
+            >
+        </label>
 
 
-        <button type="submit" class="text-white">Modifier</button>
+        <label for="{{ field_name(form.email) }}"  class="flex flex-col gap-1">
+            <span class="text-white">Email</span>
+            <input  class="w-fit text-lg outline-0 rounded p-1.5 bg-zinc-700 text-white border-zinc-600 border"
+                    type="email"
+                    name="{{ field_name(form.email) }}"
+                    id="{{ field_name(form.email) }}"
+                    placeholder="{{ field_value(form.email) }}"
+
+            >
+
+        </label>
+
+        <label for="motdepasse"  class="flex flex-col  gap-1">
+            <span class="text-white">Mot de passe</span>
+            <input class="w-fit text-lg outline-0 rounded p-1.5 bg-zinc-700 text-white border-zinc-600 border"
+                    type="password"
+                    id="motdepasse"
+
+                    name="{{ field_name(form.plainPassword) }}"
+                    placeholder="•••••••••"
+
+            >
+
+        </label>
+
+
+
+        <button class="text-white w-fit" type="submit" class="text-white">Modifier</button>
         {{ form_end(form) }}
     </div>
+
+    {% for label, messages in app.flashes %}
+        <div class="bg-orange-800 rounded p-3 absolute bottom-10 right-3 text-xs md:text-lg">
+            {% for message in messages %}
+                <spam class="text-white">{{ message }}</spam>
+            {% endfor %}
+        </div>
+    {% endfor %}
 {% endblock %}

@@ -67,7 +67,7 @@ class QuestionController extends AbstractController
                 'label' => $quest->getQuestion(),
             ]);
         }
-        $form->add('save', SubmitType::class, ['label' => 'Send']);
+//        $form->add('save', SubmitType::class, ['label' => 'Send']); // deso dora j'ai enlevé ca c'etait plus simple pour moi
         $form = $form->getForm();
 
         $score = 0;

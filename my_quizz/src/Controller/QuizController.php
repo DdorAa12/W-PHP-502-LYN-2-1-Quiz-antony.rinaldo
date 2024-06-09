@@ -39,7 +39,7 @@ class QuizController extends AbstractController
             $em->persist($categorie);
             $em->flush();
 
-//            return $this->redirectToRoute('quiz.success');
+            return $this->redirectToRoute('home.index');
         }
 
         return $this->render('quiz/index.html.twig', [

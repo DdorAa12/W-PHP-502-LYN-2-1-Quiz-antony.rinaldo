@@ -39,7 +39,7 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route('/edit', name: 'app_user_edit', methods: ['GET', 'POST'])]
+    #[Route('/edit', name: 'user.edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $user = $this->getUser();
@@ -78,12 +78,14 @@ class UserController extends AbstractController
                 );
             }
 
+
             // Met à jour l'utilisateur en base de données
             $entityManager->flush();
 
             $this->addFlash('success', 'Your changes have been saved.');
-            return $this->redirectToRoute('app_user_edit');
+            return $this->redirectToRoute('user.edit');
         }
+
 
         return $this->render('user/edit.html.twig', [
             'user' => $user,
