@@ -51,11 +51,10 @@ class UserController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $password = $form->get('plainPassword')->getData();
             $email = $form->get('email')->getData();
-            $emailChanged = false;
 
             if (!empty($email) && $email !== $user->getEmail()) {
                 $user->setEmail($email);
-                $emailChanged = true;
+
 
 
                 $this->emailVerifier->sendEmailConfirmation('app_verify_email', $user,
