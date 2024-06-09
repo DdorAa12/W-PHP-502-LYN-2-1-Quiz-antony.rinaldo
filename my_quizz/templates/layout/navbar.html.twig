@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="grid h-full gap-2.5 p-2.5 lg:grid-cols-[18rem,_1fr] ">
+        <!-- Desktop Sidebar Navigation -->
+        <nav class="hidden lg:block bg-zinc-900 rounded-1xl rounded-xl">
+            <ul class="flex flex-col p-3 justify-evenly gap-2">
+                <li>
+                    <a class="flex items-center w-full px-3 py-3 rounded-xl hover:bg-zinc-800 duration-100 {% if app.request.attributes.get('_route') == 'home.index' %}bg-zinc-800{% endif %}" href="{{ path('home.index') }}">
+                        <img class="w-7 ml-4" src="{{ asset('images/home.svg') }}" alt="home">
+                        <span class="ml-6 text-white text-base font-bold">Accueil</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center w-full px-3 py-3 rounded-xl hover:bg-zinc-800 duration-100 {% if app.request.attributes.get('_route') == 'user.edit' %}bg-zinc-800{% endif %}" href="{{ path('user.edit') }}">
+                        <img class="w-7 ml-4" src="{{ asset('images/profile.svg') }}" alt="profile">
+                        <span class="ml-6 text-white text-base font-bold">Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center w-full px-3 py-3 rounded-xl hover:bg-zinc-800 duration-100 {% if app.request.attributes.get('_route') == 'quiz.create' %}bg-zinc-800{% endif %}" href="{{ path('quiz.create') }}">
+                        <img class="w-7 ml-4" src="{{ asset('images/add_quizz.svg') }}" alt="create quiz">
+                        <span class="ml-6 text-white text-base font-bold">Créer un quizz</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center w-full px-3 py-3 rounded-xl hover:bg-zinc-800 duration-100 {% if app.request.attributes.get('_route') == 'history' %}bg-zinc-800{% endif %}" href="#">
+                        <img class="w-7 ml-4" src="{{ asset('images/history.svg') }}" alt="history">
+                        <span class="ml-6 text-white text-base font-bold">Historique</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="bg-zinc-900 rounded-1xl p-4 overflow-y-auto rounded-xl">
+            {% block main %}
+                {# Contenu principal ici #}
+            {% endblock %}
+        </main>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="bg-zinc-800 fixed bottom-0 w-full lg:hidden">
+        <ul class="flex p-3 justify-evenly">
+            <li>
+                <a class="flex px-1 flex-col items-center gap-y-1.5 {% if app.request.attributes.get('_route') == 'home.index' %}text-white{% else %}text-gray-300{% endif %}" href="{{ path('home.index') }}">
+                    <img class="w-7" src="{{ asset('images/home.svg') }}" alt="home">
+                    <span class="text-sm font-medium">Accueil</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex px-1 flex-col items-center gap-y-1.5 {% if app.request.attributes.get('_route') == 'user.edit' %}text-white{% else %}text-gray-300{% endif %}" href="{{ path('user.edit') }}">
+                    <img class="w-7" src="{{ asset('images/profile.svg') }}" alt="profile">
+                    <span class="text-sm font-medium">Profile</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex px-1 flex-col items-center gap-y-1.5 {% if app.request.attributes.get('_route') == 'quiz.create' %}text-white{% else %}text-gray-300{% endif %}" href="{{ path('quiz.create') }}">
+                    <img class="w-7" src="{{ asset('images/add_quizz.svg') }}" alt="create quiz">
+                    <span class="text-sm font-medium">Créer un quizz</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex px-1 flex-col items-center gap-y-1.5 {% if app.request.attributes.get('_route') == 'history' %}text-white{% else %}text-gray-300{% endif %}" href="#">
+                    <img class="w-7" src="{{ asset('images/history.svg') }}" alt="history">
+                    <span class="text-sm font-medium">Historique</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+{% endblock %}
